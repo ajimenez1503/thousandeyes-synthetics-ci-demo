@@ -1,6 +1,6 @@
 # ThousandEyes synthetic CI demo
 
-Run the same real ThousandEyes HTTP and TCP checks from your CI pipeline, deployment controller, or terminal. Every example uses [`thousandeyes-ci.json`](thousandeyes-ci.json) and the shared [`thousandeyes synthetics run-tests` CLI](https://github.com/ajimenez1503/thousandeyes-cli#synthetic-checks-for-ci-and-progressive-delivery).
+Run the same real ThousandEyes HTTP and TCP checks from your CI pipeline, deployment controller, or terminal. Every example uses [`thousandeyes-ci.json`](thousandeyes-ci.json). The GitHub workflow uses the published [ThousandEyes Synthetic CI Marketplace Action](https://github.com/marketplace/actions/thousandeyes-synthetic-ci).
 
 | Platform | Example | Setup |
 | --- | --- | --- |
@@ -32,11 +32,13 @@ Each execution creates instant tests and consumes applicable ThousandEyes units.
 
 This repository already has its GitHub secret and account variables configured.
 
+The workflow pins the official Action's `1.0.0` release to commit `0283527c363ac8078c3ed434d80e0060d7416c90` and selects `runner-version: '1.0.0'`. The Action downloads and verifies the released runner bundle, including its official ThousandEyes CLI backend.
+
 1. Open **Actions > ThousandEyes checks > Run workflow**.
 2. Choose `main` and select **Run workflow**.
 3. Inspect the job summary and download **thousandeyes-results**.
 
-The Action installs the pinned CLI automatically. The workflow preserves its exit status and uploads JSON/JUnit reports even when checks fail.
+The workflow preserves the runner's exit status and uploads JSON/JUnit reports even when checks fail. It runs directly from the shared suite, using the existing `TE_TOKEN` secret and `TE_ACCOUNT_GROUP_ID` variable.
 
 ## CLI installation
 
