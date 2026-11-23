@@ -11,7 +11,7 @@ Run the same real ThousandEyes HTTP and TCP checks from your CI pipeline, deploy
 | Argo CD | [PostSync Job](examples/argocd/post-sync-job.yaml) | [Argo CD instructions](examples/argocd/README.md). |
 | Argo Rollouts | [AnalysisTemplate](examples/argo-rollouts/analysis-template.yaml) and [rollout step](examples/argo-rollouts/rollout-step.yaml) | [Rollouts instructions](examples/argo-rollouts/README.md). |
 
-The Action is the GitHub wrapper. The other platforms invoke the shared CLI directly or through its container. This repository contains configuration examples and setup instructions, with no helper scripts, npm packages, or unit-test scaffolding.
+All examples use the official [ThousandEyes Synthetics CI `1.0.0` release](https://github.com/thousandeyes/thousandeyes-synthetics-ci/releases/tag/1.0.0). The GitHub Action wraps the portable `te-synthetics` runner. The other platforms invoke that runner directly or through its container. This repository contains configuration examples and setup instructions, with no helper scripts, npm packages, or unit-test scaffolding.
 
 ## Shared settings
 
@@ -42,10 +42,24 @@ The workflow preserves the runner's exit status and uploads JSON/JUnit reports e
 
 ## CLI installation
 
-The terminal, Jenkins, and GitLab examples require the `thousandeyes` executable on a Bash-compatible Linux/macOS host. GitLab's example assumes a provisioned Linux shell runner. If you use a container executor, its runner image must contain the CLI.
+The terminal, Jenkins, and GitLab examples require the official `te-synthetics` **1.0.0** bundle on a Bash-compatible Linux/macOS host. GitLab's example assumes a provisioned Linux shell runner. A container executor needs a worker image with a shell and the complete bundle installed.
 
-Install the matching OS/architecture archive from the pinned [CLI `0.0.2-next` release](https://github.com/ajimenez1503/thousandeyes-cli/releases/tag/0.0.2-next), verify it against the release checksum manifest, and place the executable on `PATH`. The GitHub Action performs its own verified installation. Kubernetes uses a CLI image that you build and publish as described in [Kubernetes setup](examples/kubernetes/README.md).
+1. Download the matching archive and `te-synthetics_1.0.0_checksums.txt` from [release `1.0.0`](https://github.com/thousandeyes/thousandeyes-synthetics-ci/releases/tag/1.0.0). Archive names use `Linux` or `Darwin`, and `x86_64` or `arm64`.
+2. Compute the archive's SHA-256 with `sha256sum <archive>` on Linux or `shasum -a 256 <archive>` on macOS. Compare it with the matching filename in the checksum manifest before extracting.
+3. Extract the entire archive into a version-specific directory. Keep **both** `te-synthetics` and its bundled `thousandeyes` API backend together; the runner locates the backend beside itself. Add that directory to `PATH` for the terminal or CI worker.
+
+For example, after downloading and verifying the Linux x86-64 archive, run:
+
+```sh
+TE_RUNNER_DIR="$HOME/.local/share/te-synthetics/1.0.0"
+mkdir -p "$TE_RUNNER_DIR"
+tar -xzf te-synthetics_1.0.0_Linux_x86_64.tar.gz -C "$TE_RUNNER_DIR"
+export PATH="$TE_RUNNER_DIR:$PATH"
+te-synthetics --version
+```
+
+The version output must be `te-synthetics version 1.0.0`. Jenkins and GitLab check this before submitting tests. The GitHub Action performs its own verified installation. Terminal Docker and Argo examples use the official image pinned by digest; see [Kubernetes setup](examples/kubernetes/README.md) for image access and pull authentication.
 
 ## Validation
 
-Real ThousandEyes execution has been verified from GitHub Actions and a developer terminal. The added examples were reviewed, and their YAML, embedded shell syntax, and suite configuration were checked locally. They have not been executed in your Jenkins, GitLab, or Argo CD environment. Live ThousandEyes execution through Argo Rollouts also remains to verify.
+The official `1.0.0` Action passed both real HTTP and TCP checks in [GitHub Actions](https://github.com/antonjim-te/thousandeyes-synthetics-ci-demo/actions/runs/45133377927). The other examples use the same runner release and suite. Their commands, YAML, and embedded shell syntax are checked locally; they have not been executed in your Jenkins, GitLab, Argo CD, or Argo Rollouts environments.

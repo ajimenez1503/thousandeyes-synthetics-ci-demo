@@ -3,6 +3,3 @@
 - analysis:
     templates:
       - templateName: thousandeyes-synthetics
-    args:
-      - name: image
-        value: your-registry/thousandeyes-cli:0.0.2-next

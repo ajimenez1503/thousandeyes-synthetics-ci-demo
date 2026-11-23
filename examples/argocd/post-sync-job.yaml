@@ -12,6 +12,8 @@ spec:
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: thousandeyes-registry
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
@@ -19,9 +21,8 @@ spec:
         fsGroup: 65532
       containers:
         - name: synthetics
-          image: your-registry/thousandeyes-cli:0.0.2-next
+          image: ghcr.io/thousandeyes/thousandeyes-synthetics-ci:1.0.0@sha256:2f40b04ac7c13d2c543f6fcc6bc3f89995336f68125241f2207c2a7aadb3e02e
           args:
-            - synthetics
             - run-tests
             - --config
             - /config/thousandeyes-ci.json

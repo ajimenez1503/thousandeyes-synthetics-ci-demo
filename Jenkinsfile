@@ -24,8 +24,12 @@ pipeline {
                     sh '''
                         set +x
                         set -eu
+                        [ "$(te-synthetics --version)" = 'te-synthetics version 1.0.0' ] || {
+                          echo 'Expected the official te-synthetics 1.0.0 bundle on PATH.' >&2
+                          exit 1
+                        }
                         mkdir -p reports
-                        thousandeyes synthetics run-tests \
+                        te-synthetics run-tests \
                           --config thousandeyes-ci.json \
                           --account-group-id "$TE_ACCOUNT_GROUP_ID" \
                           --json-report reports/results.json \

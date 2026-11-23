@@ -1,7 +1,7 @@
 # Argo CD
 
-1. Complete the [shared Kubernetes setup](../kubernetes/README.md): publish the CLI image and create the suite ConfigMap and token Secret in the application's namespace.
-2. Replace the image placeholder in [`post-sync-job.yaml`](post-sync-job.yaml), then include that manifest in the resources managed by your Argo CD Application.
+1. Complete the [shared Kubernetes setup](../kubernetes/README.md): configure access to the official `1.0.0` image and create the registry Secret, suite ConfigMap, and API token Secret in the application's namespace.
+2. Include [`post-sync-job.yaml`](post-sync-job.yaml) in the resources managed by your Argo CD Application. It pins the official runner image by version and digest.
 3. Sync the Application. After the application resources are healthy, Argo CD runs the PostSync Job and its real ThousandEyes checks.
 4. Inspect the sync result and Job logs:
 
