@@ -32,7 +32,7 @@ Each execution creates instant tests and consumes applicable ThousandEyes units.
 
 This repository already has its GitHub secret and account variables configured.
 
-The workflow pins the official Action's `1.0.0` release to commit `0283527c363ac8078c3ed434d80e0060d7416c90` and selects `runner-version: '1.0.0'`. The Action downloads and verifies the released runner bundle, including its official ThousandEyes CLI backend.
+The workflow uses `thousandeyes/thousandeyes-synthetics-ci@1.0.0` and selects `runner-version: '1.0.0'`. The Action downloads and verifies the released runner bundle, including its official ThousandEyes CLI backend.
 
 1. Open **Actions > ThousandEyes checks > Run workflow**.
 2. Choose `main` and select **Run workflow**.

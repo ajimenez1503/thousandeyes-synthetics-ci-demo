@@ -13,7 +13,7 @@ jobs:
           persist-credentials: false
       - name: Run ThousandEyes checks
         id: synthetics
-        uses: thousandeyes/thousandeyes-synthetics-ci@0283527c363ac8078c3ed434d80e0060d7416c90 # 1.0.0
+        uses: thousandeyes/thousandeyes-synthetics-ci@1.0.0
         with:
           api-token: ${{ secrets.TE_TOKEN }}
           runner-version: '1.0.0'
