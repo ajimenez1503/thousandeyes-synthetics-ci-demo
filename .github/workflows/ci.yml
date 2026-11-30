@@ -13,10 +13,9 @@ jobs:
           persist-credentials: false
       - name: Run ThousandEyes checks
         id: synthetics
-        uses: thousandeyes/thousandeyes-synthetics-ci@1.0.0
+        uses: thousandeyes/thousandeyes-synthetics-ci@2.0.0
         with:
           api-token: ${{ secrets.TE_TOKEN }}
-          runner-version: '1.0.0'
           account-group-id: ${{ vars.TE_ACCOUNT_GROUP_ID }}
           config-path: thousandeyes-ci.json
       - name: Save reports

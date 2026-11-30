@@ -11,7 +11,9 @@ Run the same real ThousandEyes HTTP and TCP checks from your CI pipeline, deploy
 | Argo CD | [PostSync Job](examples/argocd/post-sync-job.yaml) | [Argo CD instructions](examples/argocd/README.md). |
 | Argo Rollouts | [AnalysisTemplate](examples/argo-rollouts/analysis-template.yaml) and [rollout step](examples/argo-rollouts/rollout-step.yaml) | [Rollouts instructions](examples/argo-rollouts/README.md). |
 
-All examples use the official [ThousandEyes Synthetics CI `1.0.0` release](https://github.com/thousandeyes/thousandeyes-synthetics-ci/releases/tag/1.0.0). The GitHub Action wraps the portable `te-synthetics` runner. The other platforms invoke that runner directly or through its container. This repository contains configuration examples and setup instructions, with no helper scripts, npm packages, or unit-test scaffolding.
+The GitHub Action wraps the portable `te-synthetics` runner. The terminal, Jenkins, GitLab, and Argo examples use the `1.0.0` runner directly or through its container. [ThousandEyes Synthetics CI `1.0.0` release](https://github.com/thousandeyes/thousandeyes-synthetics-ci/releases/tag/1.0.0)
+
+This repository contains configuration examples and setup instructions, with no helper scripts, npm packages, or unit-test scaffolding.
 
 ## Shared settings
 
@@ -32,7 +34,7 @@ Each execution creates instant tests and consumes applicable ThousandEyes units.
 
 This repository already has its GitHub secret and account variables configured.
 
-The workflow uses `thousandeyes/thousandeyes-synthetics-ci@1.0.0` and selects `runner-version: '1.0.0'`. The Action downloads and verifies the released runner bundle, including its official ThousandEyes CLI backend.
+The workflow uses `thousandeyes/thousandeyes-synthetics-ci@2.0.0`. The Action automatically downloads and verifies the matching runner bundle, including its official ThousandEyes CLI backend. [ThousandEyes Synthetics CI `2.0.0` release](https://github.com/thousandeyes/thousandeyes-synthetics-ci/releases/tag/2.0.0)
 
 1. Open **Actions > ThousandEyes checks > Run workflow**.
 2. Choose `main` and select **Run workflow**.
@@ -62,4 +64,6 @@ The version output must be `te-synthetics version 1.0.0`. Jenkins and GitLab che
 
 ## Validation
 
-The official `1.0.0` Action passed both real HTTP and TCP checks in [GitHub Actions](https://github.com/antonjim-te/thousandeyes-synthetics-ci-demo/actions/runs/45133377927). The other examples use the same runner release and suite. Their commands, YAML, and embedded shell syntax are checked locally; they have not been executed in your Jenkins, GitLab, Argo CD, or Argo Rollouts environments.
+The official `1.0.0` Action passed both real HTTP and TCP checks. [GitHub Actions run](https://github.com/ajimenez1503/thousandeyes-synthetics-ci-demo/actions/runs/45133377927)
+
+The other platforms use the same suite. Local validation covered the commands, YAML, and embedded shell syntax for those examples.
