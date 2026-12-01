@@ -28,7 +28,7 @@ The token and account group ID stay in platform settings. Agent ID `66` is confi
 
 Edit `thousandeyes-ci.json` to change targets and thresholds. The HTTP example expects `401` from an unauthenticated public API request. The TCP example checks port 443. Both use real measurements from the selected Cloud or Enterprise Agents.
 
-Each execution creates instant tests and consumes applicable ThousandEyes units. The examples use manual CI execution. Argo examples run when their sync or rollout reaches the configured hook or analysis step. Agents must reach the target; running a Job inside Kubernetes does not give remote agents access to a private Service. Use connected Enterprise Agents for private targets and a private repository for private configuration or reports.
+Each execution creates instant tests and consumes applicable ThousandEyes units. The GitHub workflow runs on pushes to `main` and can also run manually. The Jenkins and GitLab examples run manually. Argo examples run when their sync or rollout reaches the configured hook or analysis step. Agents must reach the target; running a Job inside Kubernetes does not give remote agents access to a private Service. Use connected Enterprise Agents for private targets and a private repository for private configuration or reports.
 
 ## GitHub Actions
 
